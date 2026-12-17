@@ -85,7 +85,7 @@ jobs:
               --notes "Byte-identical mirror of the upstream artifact pinned in unixwin/wpm-source index.json (mirrored 2026-12-17, owner decision after niubash #1313)."
           gh release upload "$TAG" "${{ matrix.asset }}" --repo "$GITHUB_REPOSITORY" --clobber
           # Refresh the per-release digest files from the assets now present.
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets
           mkdir -p digests && cd digests
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "${{ matrix.pkg }}-*" 
           sha256sum ${{ matrix.pkg }}-* > sha256.txt
