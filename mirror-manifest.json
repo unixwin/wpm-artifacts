@@ -187,7 +187,7 @@
    "artifacts": {
     "windows-x64": {
      "type": "exe",
-     "url": "https://dl.min.io/client/mc/release/windows-amd64/mc.exe",
+     "url": "https://github.com/minio/mc/releases/download/RELEASE.2025-08-13T08-35-41Z/mc.windows-amd64.RELEASE.2025-08-13T08-35-41Z.exe",
      "sha256": "c8db13ebeda31497f354c0e950809db0ae9b2a2a69b8afee68c128c37300c157",
      "size": 31468032
     }
@@ -285,13 +285,13 @@
   },
   {
    "name": "sysinternals-suite",
-   "version": "2026.08.19",
+   "version": "2026.12.15",
    "artifacts": {
     "windows-x64": {
      "type": "zip",
      "url": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
-     "sha256": "ec1c22581518e5a8661ec26886bc2eaefe9e59cf2ad7fba41926c19d356de169",
-     "size": 201674596
+     "sha256": "a5efcaa6bed325554d53d859ffa07acf1a8a151adb19f32f8cb1920a1472a6b0",
+     "size": 377893883
     }
    }
   },
