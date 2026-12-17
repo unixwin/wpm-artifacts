@@ -1,0 +1,93 @@
+name: mirror
+
+# Generic mirror for third-party-hosted wpm artifacts (mirror-manifest.json).
+# For each package/arch: download from the pinned upstream URL, verify the
+# bytes against the sha256 pinned in wpm-source's index.json, and publish
+# them as a release asset here. Byte-identical mirrors only: no repacking,
+# so no -unixwin<N> revision (that rule is for rebuilds). Idempotent:
+# an asset that already exists with the pinned size is skipped.
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package name from mirror-manifest.json, or 'all'"
+        required: true
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          WANT: ${{ inputs.package }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          m = json.load(open("mirror-manifest.json"))
+          want = os.environ["WANT"]
+          items = []
+          for p in m["packages"]:
+              if want != "all" and p["name"] != want: continue
+              for arch, a in p["artifacts"].items():
+                  ext = "exe" if a["type"] == "exe" else "zip"
+                  items.append({"pkg": p["name"], "version": p["version"], "arch": arch,
+                                "url": a["url"], "sha256": a["sha256"], "size": a["size"],
+                                "asset": f"{p['name']}-{p['version']}-win-{arch}.{ext}",
+                                "tag": f"{p['name']}-{p['version']}"})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps({"include": items}) + "\n")
+          print(len(items), "artifacts to mirror")
+          PYEOF
+
+  mirror:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Skip if the asset is already mirrored
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SIZE=$(gh release view "${{ matrix.tag }}" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[] | select(.name == "${{ matrix.asset }}") | .size' 2>/dev/null || true)
+          if [ "$SIZE" = "${{ matrix.size }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "already mirrored: ${{ matrix.asset }} ($SIZE bytes)"
+          fi
+      - name: Download upstream and verify against the index pin
+        if: steps.existing.outputs.skip != 'true'
+        run: |
+          curl -fSL --retry 3 -o "${{ matrix.asset }}" "${{ matrix.url }}"
+          echo "${{ matrix.sha256 }}  ${{ matrix.asset }}" | sha256sum -c -
+          test "$(stat -c %s '${{ matrix.asset }}')" = "${{ matrix.size }}"
+      - name: Publish release asset
+        if: steps.existing.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ matrix.tag }}"
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "${{ matrix.pkg }} ${{ matrix.version }}" \
+              --notes "Byte-identical mirror of the upstream artifact pinned in unixwin/wpm-source index.json (mirrored 2026-12-17, owner decision after niubash #1313)."
+          gh release upload "$TAG" "${{ matrix.asset }}" --repo "$GITHUB_REPOSITORY" --clobber
+          # Refresh the per-release digest files from the assets now present.
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+          mkdir -p digests && cd digests
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "${{ matrix.pkg }}-*" 
+          sha256sum ${{ matrix.pkg }}-* > sha256.txt
+          wc -c ${{ matrix.pkg }}-* | head -n -1 > size.txt
+          gh release upload "$TAG" sha256.txt size.txt --repo "$GITHUB_REPOSITORY" --clobber
