@@ -1,0 +1,341 @@
+{
+ "comment": "Third-party-hosted wpm artifacts mirrored into this repo (owner decision 2026-12-17, after niubash #1313). Byte-identical mirrors: version and sha256 stay as pinned in wpm-source index.json; only the download URL moves here.",
+ "packages": [
+  {
+   "name": "7zip",
+   "version": "9.20",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://www.7-zip.org/a/7za920.zip",
+     "sha256": "2a3afe19c180f8373fa02ff00254d5394fec0349f5804e0ad2f6067854ff28ac",
+     "size": 384846
+    }
+   }
+  },
+  {
+   "name": "cmake",
+   "version": "4.4.2",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://cmake.org/files/v4.4/cmake-4.4.2-windows-x86_64.zip",
+     "sha256": "e8139d85b3813bc38833142ae1940472e9a587e9b5d2718ac1804c60f4e57a64",
+     "size": 54405968
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://cmake.org/files/v4.4/cmake-4.4.2-windows-arm64.zip",
+     "sha256": "8502cf1c5b1984e439d13df154c3c28d080d706efd52db4de1bb3cc7022db521",
+     "size": 52560254
+    }
+   }
+  },
+  {
+   "name": "consul",
+   "version": "2.0.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://releases.hashicorp.com/consul/2.0.0/consul_2.0.0_windows_amd64.zip",
+     "sha256": "1d4197dd2ada6173dfa7106924efecfd629102c81dfb9f8a3f3df5d6bf96bffb",
+     "size": 69859761
+    }
+   }
+  },
+  {
+   "name": "curl",
+   "version": "8.21.0_7",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64-mingw.zip",
+     "sha256": "e469dcdb219d0eca9236b01c7e4bb34fe04af3d4036d350829178dc60f241ae4",
+     "size": 8629814
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://curl.se/windows/dl-8.21.0_7/curl-8.21.0_7-win64a-mingw.zip",
+     "sha256": "ac666fcb35cd359056823b105d71f4ec59c1226a8b5642a85439810eba1a4d4b",
+     "size": 8375423
+    }
+   }
+  },
+  {
+   "name": "ffmpeg",
+   "version": "8.1.2",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-8.1.2-essentials_build.zip",
+     "sha256": "db580001caa24ac104c8cb856cd113a87b0a443f7bdf47d8c12b1d740584a2ec",
+     "size": 109728040
+    }
+   }
+  },
+  {
+   "name": "fluent-bit",
+   "version": "5.1.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://packages.fluentbit.io/windows/fluent-bit-5.1.0-win64.zip",
+     "sha256": "de614af5914aafc3e05ac361340207e130bfe2971d7970a99e8c2451edd672af",
+     "size": 38870341
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://packages.fluentbit.io/windows/fluent-bit-5.1.0-winarm64.zip",
+     "sha256": "3ab93e71270f93232b6cc05b6ed819007b64c3be9a155feb5de54cf9deac5d0a",
+     "size": 37936788
+    }
+   }
+  },
+  {
+   "name": "go",
+   "version": "1.27.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://go.dev/dl/go1.27.0.windows-amd64.zip",
+     "sha256": "f0c0a0d33ba94f4d2c5dbc887334ce678b21813504ddb3aafcb06e60a5a667c4",
+     "size": 78924880
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://go.dev/dl/go1.27.0.windows-arm64.zip",
+     "sha256": "6e0156b9788209931dd340fadc04171ce15063c17b51c92e7b86b51109626e90",
+     "size": 75031536
+    }
+   }
+  },
+  {
+   "name": "gzip",
+   "version": "1.3.12",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://downloads.sourceforge.net/project/gnuwin32/gzip/1.3.12-1/gzip-1.3.12-1-bin.zip",
+     "sha256": "598bfc7de80c616dbbf8e53acbf8358c91c6d3a3e0ddec094c0e05c465d0661b",
+     "size": 135350
+    }
+   }
+  },
+  {
+   "name": "helm",
+   "version": "4.2.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://get.helm.sh/helm-v4.2.4-windows-amd64.zip",
+     "sha256": "e94d83a4706fd82078c98dade2079fa9d9680c1c2bfb93bfc304ee6bc2412a32",
+     "size": 20307361
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://get.helm.sh/helm-v4.2.4-windows-arm64.zip",
+     "sha256": "dbe8b49ea9877abe3d77354a792efb01920da9f65a492fcb8b4fce4e08bbae8f",
+     "size": 17670181
+    }
+   }
+  },
+  {
+   "name": "hey",
+   "version": "0.1.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "exe",
+     "url": "https://storage.googleapis.com/hey-releases/hey_windows_amd64",
+     "sha256": "ee464ae7afb50895263e688efc1803e7d3d8b821c3c5aaeec9e68179821ad615",
+     "size": 11931648
+    }
+   }
+  },
+  {
+   "name": "kubectl",
+   "version": "1.36.3",
+   "artifacts": {
+    "windows-x64": {
+     "type": "exe",
+     "url": "https://dl.k8s.io/release/v1.36.3/bin/windows/amd64/kubectl.exe",
+     "sha256": "ba76657b79d0ebcc3c029c171fc83c96351ba5ce0e71d185f1e5b8b873360a5f",
+     "size": 61075456
+    },
+    "windows-arm64": {
+     "type": "exe",
+     "url": "https://dl.k8s.io/release/v1.36.3/bin/windows/arm64/kubectl.exe",
+     "sha256": "883d4b060cff6d95df9c80a5c13e4fc8da473af0d03f3b2fa407ee8d0810a9d6",
+     "size": 56332288
+    }
+   }
+  },
+  {
+   "name": "make",
+   "version": "4.4.1",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://downloads.sourceforge.net/project/ezwinports/make-4.4.1-without-guile-w32-bin.zip",
+     "sha256": "fb66a02b530f7466f6222ce53c0b602c5288e601547a034e4156a512dd895ee7",
+     "size": 392579
+    }
+   }
+  },
+  {
+   "name": "mc",
+   "version": "2025.08.13",
+   "artifacts": {
+    "windows-x64": {
+     "type": "exe",
+     "url": "https://dl.min.io/client/mc/release/windows-amd64/mc.exe",
+     "sha256": "c8db13ebeda31497f354c0e950809db0ae9b2a2a69b8afee68c128c37300c157",
+     "size": 31468032
+    }
+   }
+  },
+  {
+   "name": "node",
+   "version": "26.7.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://nodejs.org/dist/v26.7.0/node-v26.7.0-win-x64.zip",
+     "sha256": "d3bd72755141ed32bbcd841228ee81897c8a98d50dfa7dae2179399a0a7c90f8",
+     "size": 41182557
+    },
+    "windows-arm64": {
+     "type": "zip",
+     "url": "https://nodejs.org/dist/v26.7.0/node-v26.7.0-win-arm64.zip",
+     "sha256": "be8775204cfceca5a73c30f91bf0de5e85274c01b776dc13f16b91aa251ebb01",
+     "size": 36809093
+    }
+   }
+  },
+  {
+   "name": "nomad",
+   "version": "2.0.5",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://releases.hashicorp.com/nomad/2.0.5/nomad_2.0.5_windows_amd64.zip",
+     "sha256": "0d5c08406c9001e0ee365e2b94fad897f082bf1cab29f754290e927e356bf98b",
+     "size": 65760773
+    }
+   }
+  },
+  {
+   "name": "packer",
+   "version": "1.16.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://releases.hashicorp.com/packer/1.16.0/packer_1.16.0_windows_amd64.zip",
+     "sha256": "91a378d4e7f9c5363caa196e23fd78717da31d12fc6069c8bb892cdacceb2eb8",
+     "size": 35192413
+    }
+   }
+  },
+  {
+   "name": "pkg-config",
+   "version": "0.28",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://downloads.sourceforge.net/project/ezwinports/pkg-config-0.28-w32-bin.zip",
+     "sha256": "261929fc579dc94ea186047f5d3ac20e68cb1bf06433e4675949f7e75e220331",
+     "size": 1325773
+    }
+   }
+  },
+  {
+   "name": "speedtest",
+   "version": "1.2.0",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://install.speedtest.net/app/cli/ookla-speedtest-1.2.0-win64.zip",
+     "sha256": "13e3d888b845d301a556419e31f14ab9bff57e3f06089ef2fd3bdc9ba6841efa",
+     "size": 974003
+    }
+   }
+  },
+  {
+   "name": "sqlc",
+   "version": "1.31.1",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://downloads.sqlc.dev/sqlc_1.31.1_windows_amd64.zip",
+     "sha256": "352711fa7dcb05dcdfefca0ad71b2c9a74fd090f8d7fc609419de4cbc725429f",
+     "size": 15284588
+    }
+   }
+  },
+  {
+   "name": "sqlite3",
+   "version": "3.53.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://www.sqlite.org/2026/sqlite-tools-win-x64-3530400.zip",
+     "sha256": "f46ee2475de4cbe287e6e5f7d43c838796b14e7379cd216bdbb28d391429f9fc",
+     "size": 6557792
+    }
+   }
+  },
+  {
+   "name": "sysinternals-suite",
+   "version": "2026.08.19",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+     "sha256": "ec1c22581518e5a8661ec26886bc2eaefe9e59cf2ad7fba41926c19d356de169",
+     "size": 201674596
+    }
+   }
+  },
+  {
+   "name": "vault",
+   "version": "2.0.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://releases.hashicorp.com/vault/2.0.4/vault_2.0.4_windows_amd64.zip",
+     "sha256": "5e6357e52f75657f9a51f2655d42811b8b129166402ecf2d2dc630ffcd3c8d8f",
+     "size": 180439192
+    }
+   }
+  },
+  {
+   "name": "waypoint",
+   "version": "0.11.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "zip",
+     "url": "https://releases.hashicorp.com/waypoint/0.11.4/waypoint_0.11.4_windows_amd64.zip",
+     "sha256": "1961ba24f7af5c971cf6099b1e3154b3f264f0cba3fdb7c7745b475f7e1f269c",
+     "size": 84429083
+    }
+   }
+  },
+  {
+   "name": "wget",
+   "version": "1.21.4",
+   "artifacts": {
+    "windows-x64": {
+     "type": "exe",
+     "url": "https://eternallybored.org/misc/wget/old/1.21.4/64/wget.exe",
+     "sha256": "6136e66e41acd14c409c2d3eb10d48a32febaba04267303d0460ed3bee746cc5",
+     "size": 7046072
+    },
+    "windows-arm64": {
+     "type": "exe",
+     "url": "https://eternallybored.org/misc/wget/old/1.21.4/a64/wget.exe",
+     "sha256": "356df847b5be2478b74ecbe9ae0b2150ef328b10073f93b0e1719e4c88bada02",
+     "size": 5811088
+    }
+   }
+  }
+ ]
+}
