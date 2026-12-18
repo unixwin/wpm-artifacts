@@ -49,6 +49,13 @@ jobs:
 
   mirror:
     needs: plan
+    # Jobs that share a tag write to the same release: serialize them so
+    # two archs cannot race to create the release (which produced empty
+    # duplicate releases for node-26.7.0 / fluent-bit-5.1.0) or clobber
+    # each other's digest files.
+    concurrency:
+      group: mirror-${{ matrix.tag }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -84,10 +91,17 @@ jobs:
               --title "${{ matrix.pkg }} ${{ matrix.version }}" \
               --notes "Byte-identical mirror of the upstream artifact pinned in unixwin/wpm-source index.json (mirrored 2026-12-17, owner decision after niubash #1313)."
           gh release upload "$TAG" "${{ matrix.asset }}" --repo "$GITHUB_REPOSITORY" --clobber
-          # Refresh the per-release digest files from the assets now present.
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets
+      - name: Refresh per-release digest files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ matrix.tag }}"
+          # Refresh the per-release digest files from the assets now
+          # present. Runs even when the upload above was skipped, so
+          # re-running the workflow backfills digests for assets that
+          # were mirrored before this step existed.
           mkdir -p digests && cd digests
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "${{ matrix.pkg }}-*" 
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "${{ matrix.pkg }}-*" --clobber
           sha256sum ${{ matrix.pkg }}-* > sha256.txt
-          wc -c ${{ matrix.pkg }}-* | head -n -1 > size.txt
+          for f in ${{ matrix.pkg }}-*; do stat -c '%s %n' "$f"; done > size.txt
           gh release upload "$TAG" sha256.txt size.txt --repo "$GITHUB_REPOSITORY" --clobber
